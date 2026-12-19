@@ -268,7 +268,9 @@ let
       );
 
       # Older versions' manpage script needs network access to vendor go-md2man
-      withManPages = lib.versionAtLeast version "29";
+      withManPages =
+        lib.versionAtLeast version "29"
+        && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
     in
     buildGoModule (
       {
